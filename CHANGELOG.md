@@ -2,6 +2,12 @@
 
 All notable changes to Idea Wizard, newest first. The app has no version numbers, so entries are grouped by date.
 
+## 2026-12-01
+
+### Changed
+
+- The Song spec panel now lists the **Mozart AI style** section, where GP Blueprint saves its Mozart AI (Hans 2.0) prompt.
+
 ## 2026-11-20 — Songwriting workspace
 
 ### Added

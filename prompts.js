@@ -58,7 +58,16 @@ Rules:
 - Write in US English, plainly and vividly. Be specific: concrete people, places, objects and moments beat abstractions.
 - Never name real artists, bands or songs, and never quote or imitate existing lyrics.
 - Give concepts, beats and imagery, not finished verses, unless a field asks for short hook phrases.
-- Avoid stock clichés (heart of gold, fire and desire, chasing dreams) unless you twist them.`;
+- Avoid stock clichés (heart of gold, fire and desire, chasing dreams) unless you twist them, and the words AI-written songs lean on: neon, echo, echoes, whispers, shadows, tapestry, symphony, embrace, journey, ignite, soar, electric, shattered, fading light, rise above, set me free, destiny, eternity, endless. Don't steer toward tired rhyme pairs such as fire/desire, heart/apart, night/light, pain/rain, love/above, eyes/skies, forever/together.`;
+
+// What each kind of section is for. Used when planning sections and when zooming in on one.
+const SECTION_JOBS = `Each section has a job in the song:
+- Verse: sets the scene and moves the story on, with specific detail. Each later verse adds something new (a new place, a later time, a turn of events) instead of restating the first. Good ways in: in the middle of something happening, an object that matters to the story, a plain statement of where the singer is at, or a real question that stays open. A verse can end on something unresolved that the chorus answers.
+- Pre-chorus: builds pressure toward the chorus. It turns from what is happening to what it is doing to the singer: a feeling rising, an honest contradiction between what they say and what they feel, a push forward. Its words get a little more general, setting up the chorus.
+- Chorus: the heart of the song, said simply. It leads with the main idea or the hook, makes sense on its own and still fits each time it comes back after a verse.
+- Bridge: something new that changes how the chorus reads: a different angle or time, a confession, a memory, or a "what if". It should feel like a fresh section, not another verse.
+- Intro, outro, post-chorus and hook: short. An intro sets the mood or hints at the hook; a post-chorus or hook repeats a short phrase from the chorus; an outro brings back the hook or leaves the story on a closing moment.
+If a section of the given structure already says what happens there, keep to that.`;
 
 function inputBlock({ style, structure, earprint, steer }) {
   const parts = [];
@@ -98,11 +107,13 @@ Develop this idea into a full song plan.
 - logline: the whole song in one or two sentences
 - perspective: who sings it, to whom, and when
 - tone: how it should feel, in a few words
-- sections: ${sections} For each give the tag, the beat (what happens or is revealed there, in one or two sentences) and 2 to 4 images to use. For instrumental sections, describe what the music should carry emotionally. Also give each section its shape: lines (lyric lines, 0 for an instrumental section), bars, and rhyme (one capital letter per lyric line, e.g. ABAB; empty for instrumental). ${structure?.sections?.length ? "Copy these from the given structure." : "Suggest ones that suit the style, e.g. 8 lines and 16 bars for a verse, 4 to 6 lines for a chorus."}
+- sections: ${sections} For each give the tag, the beat (what happens or is revealed there, in one or two sentences, doing that section's job as described below) and 1 to 3 images that belong to that beat (not a list of unconnected details). For instrumental sections, describe what the music should carry emotionally. Also give each section its shape: lines (lyric lines, 0 for an instrumental section), bars, and rhyme (one capital letter per lyric line, e.g. ABAB; empty for instrumental). ${structure?.sections?.length ? "Copy these from the given structure." : "Suggest ones that suit the style, e.g. 8 lines and 16 bars for a verse, 4 to 6 lines for a chorus."}
 - hook_ideas: 3 short chorus hook phrases (a few words each)
 - word_bank: 12 to 16 vivid words and short phrases that fit
 - title_options: 4 alternative titles
-- avoid: 3 clichés or obvious moves to stay away from`;
+- avoid: 3 clichés or obvious moves to stay away from
+
+${SECTION_JOBS}`;
 }
 
 export function deeperPrompt(inputs, idea, plan, section, structSection) {
@@ -128,7 +139,9 @@ For each line give:
 - beat: what the line should say or show, in one sentence (a direction, not the finished lyric)
 - image: one concrete image or detail it could use
 - end_word_ideas: 2 or 3 possible words to end the line on that fit the rhyme scheme
-Return exactly ${n} lines, in order. Also give a short note on how the section should move from its first line to its last.`;
+Return exactly ${n} lines, in order. Also give a short note on how the section should move from its first line to its last.
+Keep to this section's job, and start its first line the way that job suggests:
+${SECTION_JOBS}`;
 }
 
 export function ideaText(i) {

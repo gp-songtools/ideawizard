@@ -2,6 +2,14 @@
 
 All notable changes to Idea Wizard, newest first. The app has no version numbers, so entries are grouped by date.
 
+## 2026-12-16
+
+### Changed
+
+- **Song plans** now give each section its job: verses set the scene and each one adds something new, the pre-chorus builds pressure, the chorus says the heart of the song simply and leads with the hook, and the bridge brings a new angle that changes how the chorus reads. **Zoom in** on a section follows the same jobs, starting the first line the way the section calls for. Lyricpad writes lyrics with the same jobs.
+- Each section in a plan now gets 1 to 3 images that belong to its beat instead of 2 to 4, so lyrics written from the plan don't turn into a pile of unconnected images.
+- The ideas steer clear of more words and rhymes that make songs sound AI-written (like *neon*, *echoes*, *fire / desire*).
+
 ## 2026-12-01
 
 ### Changed
